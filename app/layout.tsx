@@ -42,7 +42,7 @@ export default function RootLayout({
 				"antialiased font-sans",
 			)}
 		>
-			<body className="min-h-screen overflow-x-hidden text-foreground bg-background">
+			<body className="min-h-screen overflow-x-hidden text-foreground bg-background scroll-smooth">
 				<DocumentTitle />
 				<ThemeProvider>
 					<Toaster />

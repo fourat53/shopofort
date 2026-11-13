@@ -8,7 +8,10 @@ import type { Category } from "@/lib/entity/types";
 export default async function PopularCategories() {
 	const categories = await getCategoriesPage({}, 1, 4, "asc", "id");
 	return (
-		<section className="px-6 md:px-16 py-12 bg-background">
+		<section
+			id="categories"
+			className="px-6 md:px-16 py-12 bg-background scroll-mt-29 sm:scroll-mt-24 md:scroll-mt-16"
+		>
 			<div className="flex flex-wrap items-end justify-between mb-6 gap-4">
 				<div>
 					<h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">

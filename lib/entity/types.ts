@@ -6,6 +6,7 @@ import type {
 	CategorySchema,
 	OrderItemSchema,
 	OrderSchema,
+	PaymentSchema,
 	ProductRatingSchema,
 	ProductSchema,
 	UserSchema,
@@ -13,6 +14,7 @@ import type {
 import {
 	Audience,
 	OrderStatus,
+	PaymentStatus,
 	ProductColor,
 	ProductSize,
 } from "@/prisma/generated/prisma/enums";
@@ -31,6 +33,8 @@ type CartItemType = z.infer<typeof CartItemSchema>;
 type OrderType = z.infer<typeof OrderSchema>;
 
 type OrderItemType = z.infer<typeof OrderItemSchema>;
+
+type PaymentType = z.infer<typeof PaymentSchema>;
 
 type CategoryType = z.infer<typeof CategorySchema>;
 
@@ -59,6 +63,8 @@ type CartItem = CartItemType & { cart: CartType; product: ProductType };
 type Order = OrderType & { orderItems: OrderItemType[] };
 
 type OrderItem = OrderItemType & { order: OrderType; product: ProductType };
+
+type Payment = PaymentType & { order: OrderType };
 
 // ENTITY TYPES
 enum EntityType {
@@ -139,6 +145,8 @@ export type {
 	OrderItemType,
 	OrderType,
 	ParameterType,
+	Payment,
+	PaymentType,
 	Product,
 	ProductRating,
 	ProductType,
@@ -154,6 +162,7 @@ export {
 	ListEntityType,
 	OptionField,
 	OrderStatus,
+	PaymentStatus,
 	ProductColor,
 	ProductSize,
 };

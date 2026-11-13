@@ -127,7 +127,7 @@ export default function ProductInfo({
 			)}
 			<div className="py-4 flex justify-between items-center">
 				<div className="text-2xl sm:text-4xl font-bold tracking-tight text-primary">
-					{price.toFixed(2)} DT
+					{price.toFixed(2)} TND
 				</div>
 
 				<div className="flex items-center gap-3">

@@ -1,4 +1,5 @@
-import { IconArrowRight } from "@tabler/icons-react";
+import { IconArrowDown, IconCategory2 } from "@tabler/icons-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
@@ -21,15 +22,23 @@ export default function HeroSection() {
 					lifestyle.
 				</p>
 				<div className="pt-4 animate-fade-in-up flex flex-col justify-center gap-4 delay-300 sm:flex-row">
-					<Button
-						variant="outline"
-						className="h-12 px-6 text-base transition-transform hover:-translate-y-0.5"
-					>
-						View Lookbook
-					</Button>
-					<Button className="h-12 px-6 text-base transition-transform hover:-translate-y-0.5">
-						Shop Now <IconArrowRight className="ml-2 size-4" />
-					</Button>
+					<Link href="#categories">
+						<Button
+							variant="outline"
+							className="w-46 h-11 px-6 text-base transition-transform hover:-translate-y-0.5"
+							icon={<IconCategory2 className="size-4" />}
+						>
+							View Categories
+						</Button>
+					</Link>
+					<Link href="#trending">
+						<Button
+							className="w-46 h-11 px-6 text-base transition-transform hover:-translate-y-0.5"
+							icon={<IconArrowDown className="size-4.25" strokeWidth={2.75} />}
+						>
+							Shop Now
+						</Button>
+					</Link>
 				</div>
 			</div>
 			<div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.05]" />

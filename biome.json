@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -26,10 +26,14 @@
 			"style": {
 				"useTemplate": "off"
 			},
+			"security": {
+				"noDangerouslySetInnerHtml": "off"
+			},
 			"suspicious": {
 				"noArrayIndexKey": "off"
 			},
 			"correctness": {
+				"noComponentHookFactories": "off",
 				"noUnknownPseudoClass": {
 					"level": "error",
 					"options": {

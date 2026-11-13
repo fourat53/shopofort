@@ -231,7 +231,7 @@ export default function SearchInput() {
 													</span>
 												)}
 												<span className="w-full font-semibold text-xl text-right text-mist-700 dark:text-mist-400">
-													{Number(product.price).toFixed(2)} DT
+													{Number(product.price).toFixed(2)} TND
 												</span>
 											</div>
 										</div>

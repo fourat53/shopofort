@@ -61,13 +61,13 @@ export default async function CartPage() {
 							<TableRow>
 								<TableHead className="text-center">Product</TableHead>
 								<TableHead className="text-center" border>
-									Price (DT)
+									Price (TND)
 								</TableHead>
 								<TableHead className="text-center" border>
 									Quantity
 								</TableHead>
 								<TableHead className="text-center" border>
-									Total (DT)
+									Total (TND)
 								</TableHead>
 								<TableHead className="text-center" border>
 									Actions

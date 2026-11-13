@@ -1,15 +1,36 @@
 "use client";
 
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { initiateCheckout } from "@/actions/PaymentActions";
 import { Button } from "@/components/ui/button";
+import {
+	calculateShipping,
+	remainingForFreeShipping,
+} from "@/lib/payment/pricing";
 
-interface CartSummaryProps {
-	subtotal: number;
-}
-
-export function CartSummary({ subtotal }: CartSummaryProps) {
-	const shipping = subtotal > 100 ? 0 : 9.99;
+export function CartSummary({ subtotal }: { subtotal: number }) {
+	const [isCheckingOut, setIsCheckingOut] = useState<boolean>(false);
+	const shipping = calculateShipping(subtotal);
 	const total = (subtotal + shipping).toFixed(2);
+
+	const handleCheckout = async () => {
+		setIsCheckingOut(true);
+		try {
+			const result = await initiateCheckout();
+			if (result.ok) {
+				window.location.assign(result.payUrl);
+				return;
+			}
+			toast.error(result.error);
+		} catch (error) {
+			console.error(error);
+			toast.error("Failed to start checkout");
+		} finally {
+			setIsCheckingOut(false);
+		}
+	};
 
 	return (
 		<div className="bg-background border-2 border-border/80 rounded-xl p-6 pt-4 sticky top-24">
@@ -17,7 +38,7 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
 			<div className="space-y-3">
 				<div className="flex justify-between text-sm">
 					<span className="text-muted-foreground">Subtotal</span>
-					<span>{subtotal.toFixed(2) + " DT"}</span>
+					<span>{subtotal.toFixed(2) + " TND"}</span>
 				</div>
 				<div className="flex justify-between text-sm">
 					<span className="text-muted-foreground">Shipping</span>
@@ -31,19 +52,23 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
 				</div>
 				{shipping > 0 && (
 					<p className="text-xs text-muted-foreground">
-						Add {300 - subtotal} more for free shipping
+						Add {remainingForFreeShipping(subtotal).toFixed(2)} more for free
+						shipping
 					</p>
 				)}
 				<div className="border-t border-border pt-3">
 					<div className="flex justify-between text-lg font-bold">
 						<span>Total</span>
-						<span>{total + " DT"}</span>
+						<span>{total + " TND"}</span>
 					</div>
 				</div>
 			</div>
 			<Button
 				className="w-full mt-6 py-3"
 				icon={<IconArrowRight className="ml-2 size-5" />}
+				iconPosition="end"
+				loading={isCheckingOut}
+				onClick={handleCheckout}
 			>
 				Proceed to Checkout
 			</Button>
@@ -57,9 +82,6 @@ export function CartSummary({ subtotal }: CartSummaryProps) {
 			</Button>
 			<div className="mt-6 text-center text-sm text-muted-foreground">
 				<p>Secure checkout powered by Konnect.</p>
-				<p className="pt-0.5 text-popover-foreground capitalize text-base">
-					Will be added soon
-				</p>
 			</div>
 		</div>
 	);

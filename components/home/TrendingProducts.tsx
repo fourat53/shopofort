@@ -8,7 +8,10 @@ import type { Product } from "@/lib/entity/types";
 export default async function TrendingProducts() {
 	const products = await getProductsPage({}, 1, 8, "asc", "id");
 	return (
-		<section className="px-6 md:px-16 py-12 border-y">
+		<section
+			id="trending"
+			className="px-6 md:px-16 py-12 border-y scroll-mt-29 sm:scroll-mt-24 md:scroll-mt-16"
+		>
 			<div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
 				<div className="flex items-center gap-3">
 					<div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">

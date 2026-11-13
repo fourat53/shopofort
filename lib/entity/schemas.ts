@@ -4,11 +4,12 @@ import { EntityType } from "@/lib/entity/types";
 import {
 	Audience,
 	OrderStatus,
+	PaymentStatus,
 	ProductColor,
 	ProductSize,
 } from "@/prisma/generated/prisma/enums";
 
-// Zod Schemas
+// ZOD SCHEMAS
 const decimal = z.coerce.number();
 
 const UserSchema = z.object({
@@ -90,12 +91,29 @@ const OrderItemSchema = z.object({
 	productId: z.coerce.number().int().positive("Product ID is required"),
 });
 
+const PaymentSchema = z.object({
+	id: z.number().int(),
+	konnectRef: z.string(),
+	payUrl: z.string().nullable(),
+	userId: z.string(),
+	orderId: z.number().int(),
+	amount: decimal.nonnegative(),
+	currency: z.string(),
+	status: z.enum(PaymentStatus),
+	failureReason: z.string().nullable(),
+	cartHash: z.string(),
+	cartSnapshot: z.unknown().nullable(),
+	createdAt: z.coerce.date(),
+	updatedAt: z.coerce.date(),
+});
+
 export {
 	CartItemSchema,
 	CartSchema,
 	CategorySchema,
 	OrderItemSchema,
 	OrderSchema,
+	PaymentSchema,
 	ProductRatingSchema,
 	ProductSchema,
 	UserSchema,

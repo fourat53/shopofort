@@ -402,14 +402,14 @@ function RevenueChart({
 						<YAxis
 							className="text-xs"
 							tick={{ fill: "var(--muted-foreground)" }}
-							tickFormatter={(value) => `${(value).toFixed(0)} DT`}
+							tickFormatter={(value) => `${(value).toFixed(0)} TND`}
 						/>
 						<Tooltip
 							content={
 								<ChartTooltipContent
 									formatter={(value: unknown) => {
 										const num = typeof value === "number" ? value : 0;
-										return ["Revenue: ", `${num.toLocaleString()} DT`];
+										return ["Revenue: ", `${num.toLocaleString()} TND`];
 									}}
 									indicator="dot"
 								/>
@@ -626,7 +626,7 @@ function TopCategoriesChart({
 							type="number"
 							className="text-xs"
 							tick={{ fill: "var(--muted-foreground)" }}
-							tickFormatter={(value) => `${(value).toFixed(0)} DT`}
+							tickFormatter={(value) => `${(value).toFixed(0)} TND`}
 						/>
 						<YAxis
 							type="category"
@@ -640,7 +640,7 @@ function TopCategoriesChart({
 								<ChartTooltipContent
 									formatter={(value: unknown) => {
 										const num = typeof value === "number" ? value : 0;
-										return ["Revenue: ", `${num.toLocaleString()} DT`];
+										return ["Revenue: ", `${num.toLocaleString()} TND`];
 									}}
 									labelFormatter={(label) => label}
 								/>

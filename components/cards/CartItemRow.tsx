@@ -43,7 +43,6 @@ export function CartItemRow({ item }: CartItemRowProps) {
 	const price = Number(product.price);
 	const totalPrice = price * item.quantity;
 	const maxQuantity = product.inventory;
-
 	return (
 		<TableRow>
 			<TableCell>
