@@ -10,7 +10,7 @@ export default async function PopularCategories() {
 	return (
 		<section
 			id="categories"
-			className="px-6 md:px-16 py-12 bg-background scroll-mt-29 sm:scroll-mt-24 md:scroll-mt-16"
+			className="px-6 md:px-16 py-12 bg-background scroll-mt-27 sm:scroll-mt-30 md:scroll-mt-28"
 		>
 			<div className="flex flex-wrap items-end justify-between mb-6 gap-4">
 				<div>

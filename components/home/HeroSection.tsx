@@ -1,6 +1,4 @@
-import { IconArrowDown, IconCategory2 } from "@tabler/icons-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import HeroButtons from "./HeroButtons";
 
 export default function HeroSection() {
 	return (
@@ -21,25 +19,7 @@ export default function HeroSection() {
 					modern aesthetics, and unparalleled comfort designed for the modern
 					lifestyle.
 				</p>
-				<div className="pt-4 animate-fade-in-up flex flex-col justify-center gap-4 delay-300 sm:flex-row">
-					<Link href="#categories">
-						<Button
-							variant="outline"
-							className="w-46 h-11 px-6 text-base transition-transform hover:-translate-y-0.5"
-							icon={<IconCategory2 className="size-4" />}
-						>
-							View Categories
-						</Button>
-					</Link>
-					<Link href="#trending">
-						<Button
-							className="w-46 h-11 px-6 text-base transition-transform hover:-translate-y-0.5"
-							icon={<IconArrowDown className="size-4.25" strokeWidth={2.75} />}
-						>
-							Shop Now
-						</Button>
-					</Link>
-				</div>
+				<HeroButtons />
 			</div>
 			<div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.05]" />
 			<div className="absolute -top-24 -left-24 size-96 rounded-full bg-primary/15 blur-3xl opacity-50 mix-blend-multiply dark:mix-blend-screen pointer-events-none" />
