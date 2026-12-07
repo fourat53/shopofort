@@ -11,7 +11,7 @@ const CARTS_HEADER: HeaderItem[] = [
 const CART_ITEMS_HEADER: HeaderItem[] = [
 	{ name: "id", width: "150px" },
 	{ name: "quantity", width: "150px" },
-	{ name: "color", width: "150px" },
+	{ name: "color", width: "auto" },
 	{ name: "size", width: "150px" },
 	{ name: "cartId", width: "150px" },
 	{ name: "productId", width: "150px" },
@@ -34,7 +34,7 @@ const ORDERS_HEADER: HeaderItem[] = [
 const ORDER_ITEMS_HEADER: HeaderItem[] = [
 	{ name: "id", width: "150px" },
 	{ name: "quantity", width: "150px" },
-	{ name: "color", width: "150px" },
+	{ name: "color", width: "auto" },
 	{ name: "size", width: "150px" },
 	{ name: "orderId", width: "150px" },
 	{ name: "productId", width: "150px" },
@@ -46,7 +46,7 @@ const PRODUCTS_HEADER: HeaderItem[] = [
 	{ name: "brand", width: "120px" },
 	{ name: "price", width: "100px" },
 	{ name: "inventory", width: "100px" },
-	{ name: "description", width: "264px" },
+	{ name: "description", width: "auto" },
 	{ name: "colors", width: "264px" },
 	{ name: "sizes", width: "180px" },
 	{ name: "rating", width: "100px" },
@@ -58,7 +58,7 @@ const PRODUCTS_HEADER: HeaderItem[] = [
 const USERS_HEADER: HeaderItem[] = [
 	{ name: "id", width: "255px" },
 	{ name: "picture", width: " 72px" },
-	{ name: "email", width: "264px" },
+	{ name: "email", width: "auto" },
 	{ name: "first_name", width: "120px" },
 	{ name: "last_name", width: "120px" },
 	{ name: "is_suspended", width: " 110px" },
@@ -70,9 +70,9 @@ const USERS_HEADER: HeaderItem[] = [
 ];
 
 const RATINGS_HEADER: HeaderItem[] = [
-	{ name: "userId", width: "260px" },
+	{ name: "userId", width: "auto" },
 	{ name: "productId", width: "250px" },
-	{ name: "rating", width: "auto" },
+	{ name: "rating", width: "250px" },
 ];
 
 function getHeader(entity: EntityType): HeaderItem[] {

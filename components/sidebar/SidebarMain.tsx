@@ -11,7 +11,6 @@ import {
 	IconShoppingCart,
 	IconUsers,
 } from "@tabler/icons-react";
-import { clsx } from "clsx";
 import { usePathname, useRouter } from "next/navigation";
 import {
 	SidebarGroup,
@@ -94,12 +93,13 @@ function SidebarNavButton({ item }: { item: SidebarNavItem }) {
 		<SidebarMenuButton
 			tooltip={item.title}
 			onClick={() => router.push(path)}
-			className={clsx(
-				pathname === path &&
-					"bg-primary dark:bg-primary/90 hover:bg-primary/90 dark:hover:bg-primary text-mist-50 hover:text-mist-50",
-			)}
+			variant={pathname === path ? "active" : "default"}
 		>
-			{item.icon && <item.icon />}
+			{item.icon && (
+				<item.icon
+					className={pathname === path ? "text-primary dark:text-accent" : ""}
+				/>
+			)}
 			{item.title}
 		</SidebarMenuButton>
 	);

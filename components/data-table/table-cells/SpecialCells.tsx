@@ -89,7 +89,7 @@ function SizeCell({
 			variant="outline"
 			onClick={onClick}
 			className={cn(
-				"px-1.5 py-0.5 bg-muted rounded text-xs text-background-muted",
+				"px-1.5 py-0.5 bg-mist-200 dark:bg-muted rounded text-xs text-background-muted",
 				small && "h-4 px-1.25",
 				className,
 			)}

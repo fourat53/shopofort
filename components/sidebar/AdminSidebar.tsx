@@ -10,7 +10,6 @@ import {
 	SidebarFooter,
 	SidebarHeader,
 	SidebarMenu,
-	SidebarMenuButton,
 	SidebarMenuItem,
 	SidebarSeparator,
 } from "@/components/ui/sidebar";
@@ -22,20 +21,15 @@ export default function AdminSidebar() {
 				<SidebarMenu>
 					<SidebarMenuItem>
 						<Link href="/">
-							<SidebarMenuButton
-								asChild
-								className="hover:bg-transparent text-primary"
-							>
-								<div className="flex items-center justify-center gap-2">
-									<IconShoppingBag
-										stroke={2}
-										className="scale-175 text-primary"
-									/>
-									<span className="text-2xl font-bold tracking-tighter text-primary">
-										Shopofort
-									</span>
-								</div>
-							</SidebarMenuButton>
+							<div className="flex items-center justify-center gap-2">
+								<IconShoppingBag
+									stroke={2}
+									className="scale-125 text-primary"
+								/>
+								<span className="text-2xl font-bold tracking-tighter text-primary">
+									Shopofort
+								</span>
+							</div>
 						</Link>
 					</SidebarMenuItem>
 				</SidebarMenu>
